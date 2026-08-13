@@ -1,29 +1,61 @@
-continue_calculation = "y"
-def add(a,b):
-    return a+b
-def sub(a,b):
-    return a-b
-def mult(a,b):
-    return a*b
-def divi(a,b):
-    return a/b
-while continue_calculation=="y":
-    num1=int(input("first number:"))
-    num2=int(input("second number:"))
-    symbols=input("choose +,-,/,*:")
+import streamlit as st
 
-    if symbols == "+": 
-        print(add(num1,num2))  
-    elif symbols =="-":
-        print(sub(num1,num2))
-    elif symbols == "/":
-        print(divi(num1,num2))
-    elif symbols == "*":
-        print(mult(num1,num2))
-    
-    else:
-        print("invalid credentials")
-               
-continue_calculation=input("do you want to continue?(y/n):")                   
-            
-    
+# Functions
+def add(a, b):
+    return a + b
+
+def sub(a, b):
+    return a - b
+
+def mult(a, b):
+    return a * b
+
+def divi(a, b):
+    return a / b
+
+
+# Title
+st.title("Python Calculator")
+
+# History list
+if "history" not in st.session_state:
+    st.session_state.history = []
+
+# Inputs
+num1 = st.number_input("First Number", value=0)
+num2 = st.number_input("Second Number", value=0)
+
+operation = st.selectbox(
+    "Choose Operation",
+    ["+", "-", "*", "/"]
+)
+
+# Button
+if st.button("Calculate"):
+
+    if operation == "+":
+        result = add(num1, num2)
+
+    elif operation == "-":
+        result = sub(num1, num2)
+
+    elif operation == "*":
+        result = mult(num1, num2)
+
+    elif operation == "/":
+        if num2 == 0:
+            st.error("Cannot divide by zero")
+            st.stop()
+        result = divi(num1, num2)
+
+    st.success(f"Result = {result}")
+
+    st.session_state.history.append(
+        f"{num1} {operation} {num2} = {result}"
+    )
+
+# Show History
+st.subheader("History")
+
+for item in st.session_state.history:
+    st.write(item)
